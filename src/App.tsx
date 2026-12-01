@@ -7,6 +7,7 @@ import { Reveal } from './components/Reveal'
 import { SectionHeading } from './components/SectionHeading'
 import { projects, skillGroups } from './data'
 import { InsightForgePage } from './pages/InsightForgePage'
+import { PartLensPage } from './pages/PartLensPage'
 import { PersonaMultiplierPage } from './pages/PersonaMultiplierPage'
 import { TimeSyncPage } from './pages/TimeSyncPage'
 import { WildfireDetectionPage } from './pages/WildfireDetectionPage'
@@ -323,7 +324,7 @@ function Projects() {
 
         <div className="-mx-5 mt-16 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12" role="region" aria-label="Projects timeline" tabIndex={0}>
         <div className="min-w-[70rem]">
-          <div className="grid grid-cols-4 gap-5">
+          <div className="grid grid-cols-5 gap-5">
           {projects.map((project, index) => (
             <Reveal key={project.title} className="h-full" delay={index * 0.06}>
               <article className={`project-timeline-card group relative flex h-full min-h-[19rem] flex-col rounded-[1.15rem] border p-6 ${project.title === 'InsightForge' ? 'project-timeline-card-featured border-gold/40' : 'border-violet/25'}`}>
@@ -332,9 +333,9 @@ function Projects() {
                   <p className="text-[0.68rem] uppercase tracking-[0.2em] text-white/45">{project.year}</p>
                   <p className={`mt-2 text-[0.62rem] uppercase tracking-[0.18em] ${project.title === 'InsightForge' ? 'text-gold/80' : 'text-violet/80'}`}>{project.category}</p>
                 </div>
-                <h3 className="project-card-title mt-7 whitespace-nowrap text-[1.375rem] font-semibold tracking-[-0.01em] text-white">{project.title}</h3>
+                <h3 className="project-card-title mt-7 text-[1.375rem] font-semibold tracking-[-0.01em] text-white">{project.title}</h3>
                 <p className="project-card-description mt-4 whitespace-pre-line text-sm leading-6 text-white/60">{project.description}</p>
-                {['insightforge', 'persona-multiplier-ai', 'timesync-ai', 'wildfire-detection'].includes(project.slug) ? (
+                {['insightforge', 'partlens-ai', 'persona-multiplier-ai', 'timesync-ai', 'wildfire-detection'].includes(project.slug) ? (
                   <a
                     href={`/projects/${project.slug}`}
                     data-project={project.slug}
@@ -363,7 +364,7 @@ function Projects() {
           <div className="project-timeline relative mt-10" aria-label="Project timeline, newest to oldest">
             <div className="project-timeline-line" aria-hidden="true" />
             <div className="project-timeline-runner" aria-hidden="true"><span /></div>
-            <ol className="relative grid grid-cols-4 gap-5">
+            <ol className="relative grid grid-cols-5 gap-5">
               {projects.map((project) => (
                 <li key={project.slug} className="text-center">
                   <span className={`project-milestone-dot ${project.title === 'InsightForge' ? 'is-featured' : ''}`} aria-hidden="true" />
@@ -561,6 +562,7 @@ function PortfolioHome() {
 export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/'
   if (path === '/projects/insightforge') return <InsightForgePage />
+  if (path === '/projects/partlens-ai') return <PartLensPage />
   if (path === '/projects/persona-multiplier-ai') return <PersonaMultiplierPage />
   if (path === '/projects/timesync-ai') return <TimeSyncPage />
   if (path === '/projects/wildfire-detection') return <WildfireDetectionPage />

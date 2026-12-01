@@ -621,8 +621,8 @@ body::before {
 .project-timeline-line {
   position: absolute;
   top: .42rem;
-  left: 12.5%;
-  right: 12.5%;
+  left: calc(10% - .5rem);
+  right: calc(10% - .5rem);
   height: 1px;
   background: linear-gradient(90deg, rgba(214, 182, 111, .32), rgba(155, 135, 245, .9) 22%, rgba(101, 116, 255, .78) 72%, rgba(155, 135, 245, .3));
   box-shadow: 0 0 12px rgba(132, 102, 238, .48);
@@ -652,8 +652,8 @@ body::before {
 .project-timeline-runner {
   position: absolute;
   top: .19rem;
-  left: 12.5%;
-  width: 75%;
+  left: calc(10% - .5rem);
+  right: calc(10% - .5rem);
   height: .5rem;
   pointer-events: none;
 }
